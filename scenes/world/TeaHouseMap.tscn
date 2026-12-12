@@ -1,6 +1,7 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player/Player.tscn" id="1_player_scene"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/Collectible.tscn" id="2_collectible_scene"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_top_boundary"]
 size = Vector2(1216, 32)
@@ -130,6 +131,20 @@ polygon = PackedVector2Array(-48, 2, 58, -8, 64, 12, -42, 22)
 [node name="Log03" type="Polygon2D" parent="FirewoodPile"]
 color = Color(0.38, 0.2, 0.1, 1)
 polygon = PackedVector2Array(-20, -34, 76, -42, 82, -24, -14, -16)
+
+[node name="Collectibles" type="Node2D" parent="."]
+
+[node name="TeaLeavesCollectible" parent="Collectibles" instance=ExtResource("2_collectible_scene")]
+position = Vector2(-435, -88)
+resource_id = "tea_leaves"
+
+[node name="SpringWaterCollectible" parent="Collectibles" instance=ExtResource("2_collectible_scene")]
+position = Vector2(340, -26)
+resource_id = "spring_water"
+
+[node name="FirewoodCollectible" parent="Collectibles" instance=ExtResource("2_collectible_scene")]
+position = Vector2(268, 210)
+resource_id = "firewood"
 
 [node name="VisibleMapEdges" type="Node2D" parent="."]
 
